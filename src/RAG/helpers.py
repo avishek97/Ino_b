@@ -10,13 +10,13 @@ load_dotenv()
 
 client = OpenAI()
 
-def extract_text_chunks(pdf):
+def extract_text_chunks(pdf, userId):
     documents = []
     for page_index, page in enumerate(pdf):
         text = page.get_text("text")
         if text.strip():
             documents.append(
-                Document(page_content=text, metadata={"page": page_index+1, 'type': 'text'})
+                Document(page_content=text, metadata={"page": page_index+1, 'type': 'text', "user_id": userId})
             )
     splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=100)
     chunk = splitter.split_documents(documents)
@@ -81,7 +81,7 @@ def image_to_description(image_path):
     )
     return response.output_text
 
-def create_image_document(image_data):
+def create_image_document(image_data, userId):
     document = []
     for img in enumerate(image_data):
         path = img[1]
@@ -92,7 +92,8 @@ def create_image_document(image_data):
                 metadata = {
                     "type": "image",
                     "page": path['page'],
-                    "image_path": path["image_path"]
+                    "image_path": path["image_path"],
+                    "user_id": userId
                 }
             )
         )
