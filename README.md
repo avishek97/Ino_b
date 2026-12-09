@@ -38,3 +38,5 @@
     - Trace retrieval
     - Chunk ranking logged
     - failure dashboard
+
+To run the server - uvicorn main:app --reload

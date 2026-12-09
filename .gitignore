@@ -6,8 +6,12 @@ dist/
 wheels/
 *.egg-info
 chroma_db/
-extracted_images/
+extracted_image/
 
 # Virtual environments
 .venv
 .env
+
+# macOS
+.DS_Store
+**/.DS_Store

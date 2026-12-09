@@ -12,7 +12,6 @@ async def embeddingDocs(userId):
         Bucket="multi-pdf"
     )
     processed=0
-    total = len(list["Contents"])
     for pdf_list in paginator.paginate(Bucket="multi-pdf", Prefix=f"{userId}/"):
         for one_pdf in pdf_list.get("Contents", []):
             processed+=1
@@ -27,10 +26,10 @@ async def embeddingDocs(userId):
                 filetype="pdf"
             )
 
-            text_document = extract_text_chunks(pdf)
+            text_document = extract_text_chunks(pdf, userId)
             image_data = extract_images(pdf, userId)
-            image_description = create_image_document(image_data)
+            image_description = create_image_document(image_data, userId)
 
             document = text_document + image_description
             documents.extend(document)
-    vector_store(document)
+    vector_store(documents)
