@@ -40,3 +40,4 @@
     - failure dashboard
 
 To run the server - uvicorn main:app --reload
+To run the server along with web socket - uvicorn main:app --reload --port 8000

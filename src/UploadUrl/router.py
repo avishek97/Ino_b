@@ -22,7 +22,6 @@ def upload_url(files: UploadRequest):
                 ExpiresIn=300
             )
         )
-    print("url", url)
     return {
         "upload_url": url
     }
