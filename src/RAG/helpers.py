@@ -5,13 +5,15 @@ from openai import OpenAI
 import base64
 from dotenv import load_dotenv
 import os
+from src.websocket_manager import manager
 
 load_dotenv()
 
 client = OpenAI()
 
-def extract_text_chunks(pdf, userId):
+async def extract_text_chunks(pdf, userId):
     documents = []
+    await manager.send(userId, {"status":"IN_PROGRESS","message": "Chunk it", "Progress": 30})
     for page_index, page in enumerate(pdf):
         text = page.get_text("text")
         if text.strip():
@@ -22,8 +24,9 @@ def extract_text_chunks(pdf, userId):
     chunk = splitter.split_documents(documents)
     return chunk
 
-def extract_images(pdf,user_id):
+async def extract_images(pdf,user_id):
     image_data = []
+    await manager.send(user_id, {"status":"IN_PROGRESS","message": "Extracting the Image", "Progress": 40})
     for page_index, page in enumerate(pdf):
         image = page.get_images()
         for img_index, img in enumerate(image):
@@ -46,7 +49,6 @@ def extract_images(pdf,user_id):
 def image_to_description(image_path):
     with open(image_path, 'rb') as file:
         image_bytes = file.read()
-    
     base64_image = base64.b64encode(
         image_bytes
     ).decode("utf-8")
@@ -81,8 +83,9 @@ def image_to_description(image_path):
     )
     return response.output_text
 
-def create_image_document(image_data, userId):
+async def create_image_document(image_data, userId):
     document = []
+    await manager.send(userId, {"status":"IN_PROGRESS","message": "Image information", "Progress": 50})
     for img in enumerate(image_data):
         path = img[1]
         description = image_to_description(path['image_path'])

@@ -20,11 +20,12 @@ class RagPipeline:
             "answer": answer
         }
 
-if __name__=='__main__':
-    rag = RagPipeline(user_id=1)
-    result = rag.invoke("what is pollination?")
-    print("Query: ", result['query'])
-    print("Answer: ", result['answer'])
+# for testing purpose
+# if __name__=='__main__':
+#     rag = RagPipeline(user_id=1)
+#     result = rag.invoke("what is pollination?")
+#     print("Query: ", result['query'])
+#     print("Answer: ", result['answer'])
 
 
 

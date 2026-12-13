@@ -48,4 +48,6 @@ chain = prompt | llm | StrOutputParser()
 def generator(query: str, context: list[str]) -> str:
     """generate the grounded answer from the query and context chunks"""
     context_text = '\n\n'.join(context)
-    return chain.invoke({"question": query, "context": context_text})
+    for chunk in chain.stream({"question": query, "context": context_text}):
+        if chunk:
+            yield chunk

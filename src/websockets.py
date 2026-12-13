@@ -1,4 +1,4 @@
-from fastapi import WebSocket, APIRouter
+from fastapi import WebSocket, APIRouter, WebSocketDisconnect
 from src.websocket_manager import manager
 
 socketConnection = APIRouter()
@@ -11,5 +11,5 @@ async def websocket_endpoint(websocket: WebSocket, user_id: int):
     try:
         while True:
             await websocket.receive_text()
-    except:
+    except WebSocketDisconnect:
         manager.disconnect(user_id)

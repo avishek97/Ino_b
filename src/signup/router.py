@@ -7,4 +7,5 @@ signup_router = APIRouter()
 
 @signup_router.post('/signup')
 def signup(details: UserSchema, db = Depends(get_db)):
-    user_signup(details, db)
+    userStatus = user_signup(details, db)
+    return userStatus
