@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 import os
 from src.websocket_manager import manager
 
-load_dotenv()
+
 
 client = OpenAI()
 

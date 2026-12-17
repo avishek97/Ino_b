@@ -4,7 +4,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
 
-load_dotenv()
+
 llm = ChatOpenAI(model='gpt-4.1-mini', temperature=0)
 
 prompt = ChatPromptTemplate.from_template(

@@ -1,9 +1,10 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from dotenv import load_dotenv
+import os
 
-load_dotenv()
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file='./env', extra='ignore')
-    DB_CONNECTION: str
+    model_config = SettingsConfigDict(extra='ignore')
+    DATABASE_URL: str
+    ENVIRONMENT: str = os.getenv("APP_ENV")
 
 settings = Settings()
