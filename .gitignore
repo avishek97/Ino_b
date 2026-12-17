@@ -11,6 +11,8 @@ extracted_image/
 # Virtual environments
 .venv
 .env
+.uat.env
+.prod.env
 
 # macOS
 .DS_Store

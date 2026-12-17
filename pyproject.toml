@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "asyncpg>=0.32.0",
     "boto3>=1.44.11",
     "chromadb>=1.5.9",
     "dotenv>=0.9.9",
@@ -14,6 +15,7 @@ dependencies = [
     "langchain-community>=0.4.2",
     "langchain-core>=1.8.4",
     "langchain-openai>=1.8.5",
+    "pathlib>=1.0.1",
     "psycopg>=3.3.9",
     "pydantic>=2.14.4",
     "pymupdf>=2.1",
