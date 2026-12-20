@@ -10,16 +10,14 @@ BASE_DIR = Path(__file__).resolve().parent
 def main():
     parser = argparse.ArgumentParser()
 
-    parser.add_argument("--development", action="store_true")
     parser.add_argument("--uat", action="store_true")
-    parser.add_argument("--production", action="store_true")
+    parser.add_argument("--prod", action="store_true")
 
     args = parser.parse_args()
 
     environments = {
-        "development": args.development,
         "uat": args.uat,
-        "production": args.production
+        "prod": args.prod
     }
 
     selected = [
@@ -33,9 +31,8 @@ def main():
 
     # Map environment to its corresponding file
     env_files = {
-        "development": ".env.development",
         "uat": ".uat.env",
-        "production": ".env.production"
+        "prod": ".prod.env"
     }
 
     # Resolve the selected file
@@ -55,9 +52,9 @@ def main():
 
     uvicorn.run(
         "main:app",
-        host="127.0.0.1" if environment != "production" else "0.0.0.0",
+        host="127.0.0.1" if environment != "prod" else "0.0.0.0",
         port=8000,
-        reload=environment != "production"
+        reload=environment != "prod"
     )
 
 
