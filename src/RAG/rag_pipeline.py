@@ -1,15 +1,17 @@
-from src.RAG.retriever import get_retriever
+from src.RAG.retriever import get_retriever_result
 from src.RAG.generator import generator
-from src.vector_store import get_vector_store
+from src.RAG.reranker import rerank_document
 
 class RagPipeline:
+    top_k=5
     def __init__(self, user_id):
-        self.retriever = get_retriever(user_id)
+        self.userId = user_id
     def invoke(self, query:str) -> dict:
-        docs = self.retriever.invoke(query)
+        docs = get_retriever_result(query, self.userId)
+        reranked_doc = rerank_document(query, docs, top_k=self.top_k)
         context = [
-            doc.page_content
-            for doc in docs
+            doc["document"].page_content
+            for doc in reranked_doc
         ]
 
         answer = generator(query, context)
