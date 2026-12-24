@@ -7,4 +7,4 @@ class UserModel(Base):
     name = Column(String)
     email = Column(String)
     password = Column(String)
-    confirm_password = Column(String)
+    role = Column(String, nullable=True)
